@@ -1,6 +1,7 @@
 # Shorts — 《매일 아침 처음 만나는 사람》 1화
 
-- 영상: `ep01_shorts.mp4` (세로 1080×1920, 30fps, 53초, **소리 없음**)
+- 영상: `ep01_shorts.mp4` (세로 1080×1920, 30fps, 53초)
+- 소리: 직접 합성한 배경음(장면마다 바뀌는 화음 + 피아노)과 쪽지가 써질 때의 펜 소리. 외부 음원을 쓰지 않았으며 낭독 목소리는 없습니다. 음량 약 -16 LUFS.
 - 원작 원고: `../story/ep01.md`
 
 ## 장면 구성
@@ -16,7 +17,7 @@
 | 0:46–0:53 | 제목 카드 + "전체 이야기는 프로필 링크에서" + AI 작성 공개 문구 |
 
 ## 올리기 전에 할 일
-1. **배경 음악 넣기:** 영상에는 소리가 없습니다. 업로드 앱이나 편집 앱에서 제공하는, 사용 허가된 음악을 넣어 주세요.
+1. **소리 들어 보기:** 배경음은 수치(음량, 주파수 분석)로만 확인했습니다. 만든 쪽(AI)은 소리를 직접 들을 수 없으므로, 올리기 전에 꼭 들어 보세요. 낭독이 필요하면 직접 녹음하거나 앱의 음성 기능을 쓰세요.
 2. **프로필 링크 만들기:** 마지막 장면에 "프로필 링크"라는 문구가 있으므로, 1화 전문을 볼 수 있는 곳(블로그 등)을 먼저 만들어 두어야 합니다.
 3. **AI 사용 표시:** 영상 안에 이미 공개 문구가 있습니다. 각 플랫폼의 AI 콘텐츠 표시 정책은 바뀔 수 있으니 업로드 화면에서 최신 정책을 확인해 주세요.
 4. **편집 후 문구 수정:** 사람이 원고를 고쳤다면 공개 문구를 "AI가 쓰고 사람이 편집했습니다"로 바꿀 수 있습니다.
@@ -29,7 +30,17 @@ node shorts/build/render.js /tmp/frames 30
 ```
 
 ```bash
-ffmpeg -y -framerate 30 -i /tmp/frames/%05d.jpg -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart shorts/ep01_shorts.mp4
+ffmpeg -y -framerate 30 -i /tmp/frames/%05d.jpg -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart ep01_silent.mp4
+```
+
+배경음을 다시 만들고 영상에 합치기(`ep01_silent.mp4`는 위에서 만든 소리 없는 영상):
+
+```bash
+python3 shorts/build/music.py /tmp/music.wav
+```
+
+```bash
+ffmpeg -y -i ep01_silent.mp4 -i /tmp/music.wav -map 0:v:0 -map 1:a:0 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart shorts/ep01_shorts.mp4
 ```
 
 글꼴: 나눔명조, 나눔손글씨 펜, 나눔스퀘어, 나눔바른고딕(우분투 `fonts-nanum`, `fonts-nanum-extra` 패키지). 나눔글꼴은 SIL 오픈 폰트 라이선스로 배포됩니다.
