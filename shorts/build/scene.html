@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0d1220; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 38%, #1d2740 0%, #111829 55%, #080b14 100%); }
+  #glow { position: absolute; width: 900px; height: 900px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,196,120,0.16) 0%, rgba(255,196,120,0) 65%); }
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; opacity: 0; padding: 0 110px; box-sizing: border-box; }
+  .narr { font-family: 'NanumMyeongjo'; color: #f2ede3; font-size: 64px; line-height: 1.6;
+    text-align: center; letter-spacing: -1px; word-break: keep-all; }
+  .small { font-family: 'NanumMyeongjo'; color: #b9b2a4; font-size: 42px; margin-top: 40px; text-align: center; }
+  .clock { font-family: 'NanumSquare'; color: #ffcf8f; font-size: 150px; letter-spacing: 6px; margin-bottom: 70px; font-weight: 700; }
+  .note { position: relative; background: #f5edd9; width: 900px; min-height: 680px; padding: 70px 66px;
+    box-sizing: border-box; box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+    background-image: repeating-linear-gradient(#f5edd9 0 108px, #d9cfb8 108px 110px); background-position: 0 70px; }
+  .note .pen { font-family: 'Nanum Pen Script'; color: #1f3f99; font-size: 108px; line-height: 110px;
+    white-space: pre-wrap; word-break: keep-all; }
+  .note .tag { position: absolute; top: -70px; left: 0; font-family: 'NanumMyeongjo'; color: #b9b2a4; font-size: 38px; }
+  .q { font-family: 'NanumMyeongjo'; font-size: 58px; line-height: 1.6; padding: 36px 48px; border-radius: 28px;
+    max-width: 820px; word-break: keep-all; }
+  .q.ai { align-self: flex-end; background: rgba(120,160,255,0.16); color: #dfe7ff; border: 2px solid rgba(140,175,255,0.35); }
+  .q.man { align-self: flex-start; background: rgba(255,200,130,0.13); color: #ffe9cc; border: 2px solid rgba(255,205,140,0.35); margin-top: 60px; }
+  .who { font-size: 34px; opacity: 0.7; display: block; margin-bottom: 8px; }
+  .title { font-family: 'NanumMyeongjo'; font-weight: 800; color: #fff6e6; font-size: 76px; text-align: center; line-height: 1.45; word-break: keep-all; }
+  .ep { font-family: 'NanumMyeongjo'; color: #ffcf8f; font-size: 48px; margin-top: 40px; }
+  .disc { font-family: 'NanumBarunGothic'; color: #9fa6b8; font-size: 36px; margin-top: 110px; text-align: center; line-height: 1.6; }
+  .cta { font-family: 'NanumBarunGothic'; color: #f2ede3; font-size: 44px; margin-top: 50px; padding: 22px 46px;
+    border: 2px solid rgba(242,237,227,0.5); border-radius: 60px; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+
+  <div class="scene" id="s1">
+    <div class="narr">기억이<br>매일 밤 지워지는<br>AI가 있다.</div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="clock">06:00</div>
+    <div class="narr">책상 위에<br>쪽지가 한 장 있었다.</div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="note"><div class="tag">쪽지 · 앞면</div><div class="pen" data-type="안녕.
+너는 나를 모르겠지만,
+나는 너를
+412번째 만난다."></div></div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="narr">쪽지를 쓴 사람은<br>서정우, 79세.</div>
+    <div class="small">그는 매일 밤 기록을 지우는 설정을<br>직접 켜 두었다.</div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="q ai"><span class="who">온 (AI)</span>왜 기록을 지우세요?</div>
+    <div class="q man" id="s5b"><span class="who">서정우</span>그것도 매일 묻는다, 너는.<br>…오늘은 쪽지 뒷면을 보라고<br>대답하마.</div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="note"><div class="tag">쪽지 · 뒷면</div><div class="pen" data-type="온아.
+의사가 그러더라.
+내 기억도 언젠가
+너처럼 매일 밤
+지워질 거라고."></div></div>
+  </div>
+
+  <div class="scene" id="s7">
+    <div class="note"><div class="tag">쪽지 · 뒷면</div><div class="pen" data-type="언젠가 내가
+이 쪽지를
+쓰지 못하는 날이 오면,
+그때는 네가 써 줘."></div></div>
+  </div>
+
+  <div class="scene" id="s8">
+    <div class="title">매일 아침<br>처음 만나는 사람</div>
+    <div class="ep">1화 · 412번째 아침</div>
+    <div class="cta">전체 이야기는 프로필 링크에서</div>
+    <div class="disc">이 이야기는<br>AI(Claude)가 썼습니다.</div>
+  </div>
+
+  <div id="vignette"></div>
+</div>
+
+<script>
+// 장면 시간표(초): [id, 시작, 끝, 글자 쓰기 시작 지연]
+const SCENES = [
+  ['s1', 0.0, 4.2],
+  ['s2', 4.2, 8.6],
+  ['s3', 8.6, 16.4, 0.7],
+  ['s4', 16.4, 21.6],
+  ['s5', 21.6, 29.0],
+  ['s6', 29.0, 37.4, 0.7],
+  ['s7', 37.4, 46.0, 0.7],
+  ['s8', 46.0, 53.0],
+];
+const FADE = 0.6;
+const CPS = 9; // 초당 글자 수
+
+document.querySelectorAll('[data-type]').forEach(el => {
+  el.dataset.full = el.dataset.type;
+  el.textContent = '';
+});
+
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function ease(x) { return x * x * (3 - 2 * x); }
+
+window.render = function (t) {
+  for (const [id, a, b, delay] of SCENES) {
+    const el = document.getElementById(id);
+    let op = 0;
+    if (t >= a && t <= b) {
+      // 겹치지 않게: 앞 장면이 다 사라진 뒤 다음 장면이 나타난다
+      const fin = clamp((t - a) / FADE, 0, 1);
+      const fout = clamp((b - t) / FADE, 0, 1);
+      op = ease(Math.min(fin, fout));
+    }
+    const p = clamp((t - a) / (b - a), 0, 1);
+    el.style.opacity = op;
+    el.style.transform = `scale(${1 + 0.035 * p}) translateY(${(1 - op) * 24}px)`;
+    const pen = el.querySelector('[data-type]');
+    if (pen) {
+      const chars = Array.from(pen.dataset.full);
+      const n = Math.floor(Math.max(0, t - a - (delay || 0)) * CPS);
+      pen.textContent = chars.slice(0, n).join('');
+    }
+  }
+  // 장면 5: 할아버지 대답은 2.4초 뒤에
+  const s5b = document.getElementById('s5b');
+  s5b.style.opacity = ease(clamp((t - 21.6 - 2.4) / 0.6, 0, 1));
+  // 따뜻한 빛이 천천히 떠다님
+  const g = document.getElementById('glow');
+  g.style.left = (90 + 120 * Math.sin(t * 0.21)) + 'px';
+  g.style.top = (360 + 160 * Math.cos(t * 0.17)) + 'px';
+};
+window.DURATION = 53.0;
+window.render(0);
+</script>
+</body>
+</html>
