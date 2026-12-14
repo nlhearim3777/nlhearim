@@ -1,7 +1,7 @@
 # Shorts — 《매일 아침 처음 만나는 사람》 1화
 
 - 영상: `ep01_shorts.mp4` (세로 1080×1920, 30fps, 53초)
-- 소리: 직접 합성한 배경음(장면마다 바뀌는 화음 + 피아노)과 쪽지가 써질 때의 펜 소리. 외부 음원을 쓰지 않았으며 낭독 목소리는 없습니다. 음량 약 -16 LUFS.
+- 소리: 직접 합성한 배경음(장면마다 바뀌는 화음 + 피아노)과 쪽지가 써질 때의 펜 소리. 외부 음원을 쓰지 않았으며 낭독 목소리는 없습니다. 음량 약 -24 LUFS(잔잔한 배경음 수준으로 낮춤), 펜 소리는 음악보다 6dB 더 낮음.
 - 원작 원고: `../story/ep01.md`
 
 ## 장면 구성
@@ -40,7 +40,7 @@ python3 shorts/build/music.py /tmp/music.wav
 ```
 
 ```bash
-ffmpeg -y -i ep01_silent.mp4 -i /tmp/music.wav -map 0:v:0 -map 1:a:0 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart shorts/ep01_shorts.mp4
+ffmpeg -y -i ep01_silent.mp4 -i /tmp/music.wav -map 0:v:0 -map 1:a:0 -c:v copy -af loudnorm=I=-24:TP=-6:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart shorts/ep01_shorts.mp4
 ```
 
 글꼴: 나눔명조, 나눔손글씨 펜, 나눔스퀘어, 나눔바른고딕(우분투 `fonts-nanum`, `fonts-nanum-extra` 패키지). 나눔글꼴은 SIL 오픈 폰트 라이선스로 배포됩니다.

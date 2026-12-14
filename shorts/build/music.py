@@ -103,7 +103,7 @@ def reverb(x, secs, decay, wet):
     y = np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in range(2)], 1)
     return x * (1 - wet) + y * wet
 
-mix = reverb(music, 3.0, 0.8, 0.38) + reverb(fx, 1.2, 0.25, 0.15)
+mix = reverb(music, 3.0, 0.8, 0.38) + 0.5 * reverb(fx, 1.2, 0.25, 0.15)  # 펜 소리는 6dB 낮게
 mix = mix[:N]
 mix = sosfilt(butter(2, 40, 'highpass', fs=SR, output='sos'), mix, axis=0)
 t = np.arange(N) / SR
